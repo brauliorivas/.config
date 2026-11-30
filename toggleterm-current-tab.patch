@@ -1,0 +1,43 @@
+--- a/lua/toggleterm/ui.lua
++++ b/lua/toggleterm/ui.lua
+@@ -223,13 +223,10 @@
+ 
+ local split_commands = {
+   horizontal = {
+-    existing = "rightbelow vsplit",
+-    existing_stacked = "rightbelow split",
+     new = "botright split",
+     resize = "resize",
+   },
+   vertical = {
+-    existing = "rightbelow split",
+     new = "botright vsplit",
+     resize = "vertical resize",
+   },
+@@ -308,25 +305,7 @@
+ --- @param size number
+ --- @param term Terminal
+ function M.open_split(size, term)
+-  local has_open, windows = M.find_open_windows()
+-  local commands = split_commands[term.direction]
+-
+-  if has_open then
+-    -- we need to be in the terminal window most recently opened
+-    -- in order to split it
+-    local split_win = windows[#windows]
+-    if config.persist_size then M.save_window_size(term.direction, split_win.window) end
+-    api.nvim_set_current_win(split_win.window)
+-    local window_width = vim.o.columns
+-    local horizontal_breakpoint = config.responsiveness.horizontal_breakpoint
+-    if term.direction == "horizontal" and window_width < horizontal_breakpoint then
+-      vim.cmd(commands.existing_stacked)
+-    else
+-      vim.cmd(commands.existing)
+-    end
+-  else
+-    vim.cmd(commands.new)
+-  end
++  vim.cmd(split_commands[term.direction].new)
+ 
+   M.resize_split(term, size)
+   create_term_buf_if_needed(term)
