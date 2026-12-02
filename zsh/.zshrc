@@ -65,7 +65,6 @@ function copy_dev_template() {
   cp "$src_dir/.envrc.template" ./.envrc 2>/dev/null || echo "Missing .envrc.template"
 }
 
-alias cd=z
 alias ls=eza
 alias top=btop
 alias vi=nvim
