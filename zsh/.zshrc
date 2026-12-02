@@ -10,6 +10,28 @@ compinit
 
 export ZSH="$HOME/.config/ohmyzsh"
 export EDITOR=nvim
+export PATH="/home/brauliorivas/.local/bin:$PATH"
+export PATH="/home/brauliorivas/.local/bin/lua/bin/:$PATH"
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export PNPM_HOME="/home/brauliorivas/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+export PATH="$HOME/.bend/bin:$PATH"
+export FLYCTL_INSTALL="/home/brauliorivas/.fly"
+export PATH="$FLYCTL_INSTALL/bin:$PATH"
+# BEGIN opam configuration
+# This is useful if you're using opam as it adds:
+#   - the correct directories to the PATH
+#   - auto-completion for the opam binary
+# This section can be safely removed at any time if needed.
+[[ ! -r '/home/brauliorivas/.opam/opam-init/init.zsh' ]] || source '/home/brauliorivas/.opam/opam-init/init.zsh' > /dev/null 2> /dev/null; true
+# END opam configuration
 
 ZSH_TMUX_AUTOSTART=true
 ZSH_TMUX_AUTOCONNECT=false
@@ -27,23 +49,6 @@ plugins=(
 )
 
 source $ZSH/oh-my-zsh.sh
-
-# >>> Codex installer >>>
-export PATH="/home/brauliorivas/.local/bin:$PATH"
-# <<< Codex installer <<<
-
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-# pnpm
-export PNPM_HOME="/home/brauliorivas/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
-# pnpm end
-
 . "$HOME/.cargo/env"
 
 eval "$(oh-my-posh init zsh --config $HOME/.config/night-owl.omp.json)"
@@ -74,20 +79,3 @@ alias fr=nix-direnv-reload
 alias etest='cmake -S . -B build && cmake --build build'
 
 fastfetch
-
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-
-export PATH="$HOME/.bend/bin:$PATH"
-
-# BEGIN opam configuration
-# This is useful if you're using opam as it adds:
-#   - the correct directories to the PATH
-#   - auto-completion for the opam binary
-# This section can be safely removed at any time if needed.
-[[ ! -r '/home/brauliorivas/.opam/opam-init/init.zsh' ]] || source '/home/brauliorivas/.opam/opam-init/init.zsh' > /dev/null 2> /dev/null; true
-# END opam configuration
-#
-export FLYCTL_INSTALL="/home/brauliorivas/.fly"
-export PATH="$FLYCTL_INSTALL/bin:$PATH"
