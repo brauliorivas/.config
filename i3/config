@@ -102,6 +102,8 @@ bindsym $mod+t layout tabbed
 # enter fullscreen mode for the focused container
 bindsym $mod+f fullscreen toggle
 
+workspace_layout tabbed
+
 # toggle tiling / floating
 # bindsym $mod+Shift+f floating toggle
 
