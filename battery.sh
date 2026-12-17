@@ -11,7 +11,7 @@ while true; do
         warned=0
     elif [ "$warned" -eq 0 ] &&
         printf '%s\n' "$percent" |
-        awk '/^[0-9]+(\.[0-9]+)?%$/ && ($0 + 0) <= 2 { low = 1 } END { exit !low }'
+        awk '/^[0-9]+(\.[0-9]+)?%$/ && ($0 + 0) <= 15 { low = 1 } END { exit !low }'
     then
         notify-send -u critical "Battery at $percent" "Plug in your charger." &&
             warned=1
